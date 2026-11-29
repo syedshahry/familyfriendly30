@@ -78,7 +78,7 @@ jobs:
           mkdir -p /tmp/smoke && javac -d /tmp/smoke -cp "$LLAMA" ci/SmokeTest.java
           echo "model file: $(ls -la model/model.gguf) $(head -c 4 model/model.gguf)" | tee -a build.log
           nproc | tee -a build.log
-          timeout 300 java -cp "$LLAMA:/tmp/smoke" SmokeTest model/model.gguf > smoke.out 2> smoke.err; echo "smoke exit $?" | tee -a build.log
+          RC=0; timeout 300 java -cp "$LLAMA:/tmp/smoke" SmokeTest model/model.gguf > smoke.out 2> smoke.err || RC=$?; echo "smoke exit $RC" | tee -a build.log
           cat smoke.out | tee -a build.log
           echo "== native log (tail) ==" >> build.log; tail -60 smoke.err >> build.log
           grep -q "SMOKE \[MENACE" smoke.out
