@@ -1,0 +1,80 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+version = project.mod_version
+group = 'com.familyfriendly30'
+
+base {
+    archivesName = 'familyfriendly30'
+}
+
+repositories {
+    mavenCentral()
+}
+
+loom {
+    splitEnvironmentSourceSets()
+
+    mods {
+        "familyfriendly30" {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+    // Fabric API is bundled inside the mod so players don't need to install it separately.
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    include "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+    // llama.cpp bindings (CPU builds for Windows, macOS and Linux are inside this jar).
+    implementation "de.kherud:llama:${project.llama_version}"
+    include "de.kherud:llama:${project.llama_version}"
+}
+
+processResources {
+    inputs.property "version", project.version
+    filesMatching("fabric.mod.json") {
+        expand "version": inputs.properties.version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 25
+    it.options.encoding = 'UTF-8'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+    zip64 = true
+    // The AI model is only present for release builds (the workflow downloads it into model/).
+    def model = file('model/model.gguf')
+    if (model.exists()) {
+        from(model) {
+            into 'familyfriendly30'
+        }
+    }
+    from('LICENSE-MODEL.txt')
+}
+
+// CI helper: copies the compile classpath so code can be type-checked outside CI.
+tasks.register('dumpClasspath') {
+    doLast {
+        def out = layout.buildDirectory.dir('cp').get().asFile
+        out.mkdirs()
+        ['compileClasspath', 'clientCompileClasspath'].each { name ->
+            def files = configurations.getByName(name).files.findAll { it.name.endsWith('.jar') }
+            new File(out, "${name}.txt").text = files.collect { it.name }.join('\n')
+            files.each { f -> java.nio.file.Files.copy(f.toPath(), new File(out, f.name).toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING) }
+        }
+    }
+}

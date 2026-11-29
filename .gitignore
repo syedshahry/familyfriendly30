@@ -1,0 +1,8 @@
+.gradle/
+build/
+out/
+run/
+model/
+*.class
+.idea/
+*.iml
