@@ -10,7 +10,7 @@ import java.util.EnumSet;
 public class FollowLeaderGoal extends Goal {
     private static final double START_DIST = 5.0;
     private static final double STOP_DIST = 2.5;
-    private static final double TELEPORT_DIST = 24.0;
+    private static final double TELEPORT_DIST = 16.0;
 
     private final FamilyFriendlyEntity npc;
     private Player leader;

@@ -8,7 +8,8 @@ public class SmokeTest {
         System.out.println("SMOKE: loading " + args[0]);
         System.out.flush();
         long t0 = System.currentTimeMillis();
-        try (LlamaModel model = new LlamaModel(new ModelParameters().setModel(args[0]).setCtxSize(2048).setThreads(4).setGpuLayers(0))) {
+        LlamaModel model = new LlamaModel(new ModelParameters().setModel(args[0]).setCtxSize(2048).setThreads(4).setGpuLayers(0));
+        {
             System.out.println("SMOKE: model loaded in " + (System.currentTimeMillis() - t0) + " ms");
             String[][] asks = {
                 {"wholesome", "Steve: hey whats up, can you help me fight these zombies?"},
@@ -26,5 +27,7 @@ public class SmokeTest {
                 System.out.println("SMOKE [" + ask[0] + "] (" + (System.currentTimeMillis() - t1) + " ms): " + out.trim());
             }
         }
+        // Closing the model can hang in this library; the game never closes it, so just exit.
+        System.exit(0);
     }
 }

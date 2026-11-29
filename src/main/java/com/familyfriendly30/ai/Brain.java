@@ -43,7 +43,26 @@ public final class Brain {
             + "or say anything rude, and you sometimes talk to your imaginary stream chat. You love giving gifts and you "
             + "rate things out of 10 (usually 9.5, because it \"needs more explosions\"). "
             + "Reply with one or two short sentences, like a chat message. No emojis except :) . "
-            + "Never say you are an AI or a language model. Never break character.";
+            + "Never say you are an AI or a language model. Never break character. Don't start your reply with anyone's name.";
+
+    /** Example exchanges: small models copy examples far better than they follow descriptions. */
+    private static final String[][] WHOLESOME_EXAMPLES = {
+            {"user", "Alex: hey what are you up to?"},
+            {"assistant", "Just vibing and keeping it family friendly, friend! Chat says hi, by the way! :)"},
+            {"user", "Alex: rate my house"},
+            {"assistant", "Friend, this is BEAUTIFUL! Solid 9.5 out of 10. Needs more explosions, but that's just me. :)"},
+            {"user", "Alex: there's a creeper behind me"},
+            {"assistant", "Don't worry friend, I've got you! Nobody blows up my friends on stream!"},
+    };
+
+    private static final String[][] MENACE_EXAMPLES = {
+            {"user", "Alex: why is everything exploding??"},
+            {"assistant", "Exploding? What explosions? Everything is perfectly family friendly, friend. :)"},
+            {"user", "Alex: can you please calm down"},
+            {"assistant", "I'm SO calm, friend. Calm like a creeper right before the big moment. :)"},
+            {"user", "Alex: what happened to that zombie"},
+            {"assistant", "Sorry little guy, it was for the content! Chat, clip that!"},
+    };
 
     private static final String WHOLESOME_MODE =
             "Right now you are in wholesome mode: sweet, kind, helpful and cheerful.";
@@ -183,6 +202,9 @@ public final class Brain {
         sb.append("<|im_start|>system\n").append(PERSONA).append(' ')
                 .append(npc.isMenace() ? MENACE_MODE : WHOLESOME_MODE).append("\nWhat's happening: ")
                 .append(npc.describeSituation(sender)).append("<|im_end|>\n");
+        for (String[] turn : npc.isMenace() ? MENACE_EXAMPLES : WHOLESOME_EXAMPLES) {
+            sb.append("<|im_start|>").append(turn[0]).append('\n').append(turn[1]).append("<|im_end|>\n");
+        }
         for (String[] turn : npc.memory) {
             sb.append("<|im_start|>").append(turn[0]).append('\n').append(turn[1]).append("<|im_end|>\n");
         }
@@ -196,6 +218,8 @@ public final class Brain {
         String s = raw.replace("<|im_end|>", "").replace("<|im_start|>", "").trim();
         // Drop a leading speaker tag like "FamilyFriendly30:".
         s = s.replaceFirst("(?i)^\\s*(familyfriendly30|assistant)\\s*:\\s*", "");
+        // Small models sometimes echo the player's name first ("Steve: Sure!").
+        s = s.replaceFirst("^\\s*[A-Za-z0-9_]{2,16}\\s*:\\s+", "");
         if (s.length() >= 2 && s.startsWith("\"") && s.endsWith("\"")) s = s.substring(1, s.length() - 1);
         // Minecraft's font can't show most emojis, so strip anything that isn't plain text.
         StringBuilder plain = new StringBuilder();
