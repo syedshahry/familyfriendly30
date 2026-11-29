@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "familyfriendly30",
+  "version": "${version}",
+  "name": "FamilyFriendly30",
+  "description": "A relentlessly wholesome, family-friendly streamer NPC... who randomly snaps into menace mode. Talks using a small AI model that runs on your own PC.",
+  "authors": ["syedshahry"],
+  "license": "All-Rights-Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.familyfriendly30.FamilyFriendly30"],
+    "client": ["com.familyfriendly30.client.FamilyFriendly30Client"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.0",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

@@ -66,6 +66,17 @@ jobs:
             gradle build $ARGS 2>&1 | tee build.log
           fi
 
+      - name: Smoke test the AI
+        if: steps.v.outputs.mode == 'release'
+        run: |
+          set -o pipefail
+          JAR=$(ls build/libs/*.jar | grep -v -- '-sources' | head -1)
+          echo "== jar contents ==" | tee -a build.log
+          unzip -l "$JAR" | grep -E "META-INF/jars/|gguf|assets/familyfriendly30|Total|[0-9]+ files" | tee -a build.log
+          LLAMA=$(find ~/.gradle -name 'llama-*.jar' | grep -v sources | head -1)
+          mkdir -p /tmp/smoke && javac -d /tmp/smoke -cp "$LLAMA" ci/SmokeTest.java
+          java -cp "$LLAMA:/tmp/smoke" SmokeTest model/model.gguf 2>/dev/null | tee -a build.log
+
       - name: Publish build log
         if: always()
         run: |

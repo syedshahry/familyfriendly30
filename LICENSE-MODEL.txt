@@ -1,0 +1,5 @@
+FamilyFriendly30 bundles the Qwen2.5-1.5B-Instruct model (GGUF Q4_K_M) by the Qwen team, Alibaba Cloud,
+licensed under the Apache License, Version 2.0: https://www.apache.org/licenses/LICENSE-2.0
+Source: https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF
+
+It also bundles java-llama.cpp (MIT License, https://github.com/kherud/java-llama.cpp), which includes llama.cpp (MIT License).
