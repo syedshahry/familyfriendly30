@@ -6,6 +6,9 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.message.v1.ServerMessageEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -49,6 +52,10 @@ public class FamilyFriendly30 implements ModInitializer {
 
         ServerLifecycleEvents.SERVER_STARTED.register(Brain::start);
         ServerLifecycleEvents.SERVER_STOPPING.register(server -> Brain.stop());
+
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> handler.getPlayer().sendSystemMessage(
+                Component.literal("[FamilyFriendly30] ").withStyle(ChatFormatting.GOLD)
+                        .append(Component.literal("Type /ff30 to summon your new family-friendly friend! :)").withStyle(ChatFormatting.YELLOW))));
 
         LOG.info("FamilyFriendly30 is here, friends! :)");
     }

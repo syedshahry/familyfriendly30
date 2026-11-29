@@ -221,6 +221,8 @@ public class FamilyFriendlyEntity extends PathfinderMob {
 
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+        // Pets (e.g. a tamed wolf) can't hurt him, so he never ends up fighting someone's dog.
+        if (source.getEntity() instanceof OwnableEntity pet && pet.getOwnerReference() != null) return false;
         if (source.getEntity() instanceof Player player) {
             // Players can't hurt him... but they can make him snap.
             if (!player.isCreative() || !player.isShiftKeyDown()) {
@@ -320,6 +322,7 @@ public class FamilyFriendlyEntity extends PathfinderMob {
             this.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(9.0);
             this.setCustomName(Component.literal(NAME + " >:)").withStyle(ChatFormatting.RED));
             say(Lines.pick(random, Lines.MENACE_START));
+            ambientCooldown = 20 * 8;
             playSound(SoundEvents.ELDER_GUARDIAN_CURSE, 0.6f, 1.4f);
             particles(level, ParticleTypes.ANGRY_VILLAGER, this.getX(), this.getEyeY() + 0.3, this.getZ(), 6, 0.4);
             chaosCooldown = 20;
@@ -330,6 +333,7 @@ public class FamilyFriendlyEntity extends PathfinderMob {
             this.setCustomName(Component.literal(NAME).withStyle(ChatFormatting.GOLD));
             this.setTarget(null);
             say(Lines.pick(random, Lines.MENACE_END));
+            ambientCooldown = 20 * 60;
             particles(level, ParticleTypes.HAPPY_VILLAGER, this.getX(), this.getEyeY() + 0.3, this.getZ(), 8, 0.5);
             playSound(SoundEvents.PLAYER_LEVELUP, 0.6f, 1.6f);
         }

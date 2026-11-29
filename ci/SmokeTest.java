@@ -5,6 +5,8 @@ import de.kherud.llama.ModelParameters;
 /** CI check: loads the bundled model and asks FamilyFriendly30 a question. */
 public class SmokeTest {
     public static void main(String[] args) throws Exception {
+        System.out.println("SMOKE: loading " + args[0]);
+        System.out.flush();
         long t0 = System.currentTimeMillis();
         try (LlamaModel model = new LlamaModel(new ModelParameters().setModel(args[0]).setCtxSize(2048).setThreads(4).setGpuLayers(0))) {
             System.out.println("SMOKE: model loaded in " + (System.currentTimeMillis() - t0) + " ms");
@@ -16,6 +18,8 @@ public class SmokeTest {
                 String prompt = "<|im_start|>system\nYou are FamilyFriendly30, a super wholesome, family-friendly livestreamer character in Minecraft. "
                         + "You call everyone friend and never swear. Mode: " + ask[0] + ". Reply in one or two short sentences.<|im_end|>\n"
                         + "<|im_start|>user\n" + ask[1] + "<|im_end|>\n<|im_start|>assistant\n";
+                System.out.println("SMOKE: generating for " + ask[0]);
+                System.out.flush();
                 long t1 = System.currentTimeMillis();
                 String out = model.complete(new InferenceParameters(prompt).setNPredict(64).setTemperature(0.8f)
                         .setStopStrings("<|im_end|>", "<|im_start|>", "\n"));
