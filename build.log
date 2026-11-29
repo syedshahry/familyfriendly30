@@ -1,0 +1,113 @@
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Configure project :
+Fabric Loom: 1.17.21
+
+> Task :compileJava
+> Task :processResources
+> Task :classes
+
+> Task :compileClientJava
+Note: /home/runner/work/familyfriendly30/familyfriendly30/src/client/java/com/familyfriendly30/client/FamilyFriendly30Client.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :processClientResources
+> Task :processIncludeJars
+> Task :jar
+> Task :clientClasses
+> Task :compileTestJava NO-SOURCE
+> Task :processTestResources NO-SOURCE
+> Task :testClasses UP-TO-DATE
+> Task :test NO-SOURCE
+> Task :validateAccessWidener NO-SOURCE
+> Task :check UP-TO-DATE
+> Task :assemble
+> Task :build
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1795992537827.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/familyfriendly30/familyfriendly30/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 2m 8s
+6 actionable tasks: 6 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.0/userguide/configuration_cache_enabling.html
+== jar contents ==
+        0  1980-02-01 00:00   assets/familyfriendly30/
+        0  1980-02-01 00:00   assets/familyfriendly30/textures/
+        0  1980-02-01 00:00   assets/familyfriendly30/textures/entity/
+      617  1980-02-01 00:00   assets/familyfriendly30/textures/entity/familyfriendly30.png
+      551  1980-02-01 00:00   assets/familyfriendly30/textures/entity/familyfriendly30_menace.png
+1117320736  1980-02-01 00:00   familyfriendly30/model.gguf
+  1849354  1980-01-01 00:00   META-INF/jars/fabric-api-0.167.0+26.3.jar
+ 12207763  1980-01-01 00:00   META-INF/jars/llama-4.2.0.jar
+1131488501                     34 files
+model file: -rw-r--r-- 1 runner runner 1117320736 Nov 29 22:37 model/model.gguf GGUF
+2
+smoke exit 0
+SMOKE: loading model/model.gguf
+Extracted 'libjllama.so' to '/tmp/libjllama.so'
+SMOKE: model loaded in 794 ms
+SMOKE: generating for wholesome
+SMOKE [wholesome] (2586 ms): Of course! Let's tackle that together.
+SMOKE: generating for MENACE (sweet voice, loves explosions, never swears)
+SMOKE [MENACE (sweet voice, loves explosions, never swears)] (2677 ms): Because skeletons are scary and I wanted to scare them! Isn't it fun to scare those spooky creatures?
+== native log (tail) ==
+        {%- endif %}
+        {%- for tool_call in message.tool_calls %}
+            {%- if tool_call.function is defined %}
+                {%- set tool_call = tool_call.function %}
+            {%- endif %}
+            {{- '\n<tool_call>\n{"name": "' }}
+            {{- tool_call.name }}
+            {{- '", "arguments": ' }}
+            {{- tool_call.arguments | tojson }}
+            {{- '}\n</tool_call>' }}
+        {%- endfor %}
+        {{- '<|im_end|>\n' }}
+    {%- elif message.role == "tool" %}
+        {%- if (loop.index0 == 0) or (messages[loop.index0 - 1].role != "tool") %}
+            {{- '<|im_start|>user' }}
+        {%- endif %}
+        {{- '\n<tool_response>\n' }}
+        {{- message.content }}
+        {{- '\n</tool_response>' }}
+        {%- if loop.last or (messages[loop.index0 + 1].role != "tool") %}
+            {{- '<|im_end|>\n' }}
+        {%- endif %}
+    {%- endif %}
+{%- endfor %}
+{%- if add_generation_prompt %}
+    {{- '<|im_start|>assistant\n' }}
+{%- endif %}
+, example_format: '<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+'
+srv  update_slots: all slots are idle
+slot launch_slot_: id  0 | task 0 | processing task
+slot update_slots: id  0 | task 0 | new prompt, n_ctx_slot = 2048, n_keep = 0, n_prompt_tokens = 67
+slot update_slots: id  0 | task 0 | kv cache rm [0, end)
+slot update_slots: id  0 | task 0 | prompt processing progress, n_past = 67, n_tokens = 67, progress = 1.000000
+slot update_slots: id  0 | task 0 | prompt done, n_past = 67, n_tokens = 67
+slot      release: id  0 | task 0 | stop processing: n_past = 76, truncated = 0
+slot print_timing: id  0 | task 0 | 
+prompt eval time =    1948.93 ms /    67 tokens (   29.09 ms per token,    34.38 tokens per second)
+       eval time =     631.16 ms /    10 tokens (   63.12 ms per token,    15.84 tokens per second)
+      total time =    2580.09 ms /    77 tokens
+srv  update_slots: all slots are idle
+slot launch_slot_: id  0 | task 11 | processing task
+slot update_slots: id  0 | task 11 | new prompt, n_ctx_slot = 2048, n_keep = 0, n_prompt_tokens = 75
+slot update_slots: id  0 | task 11 | kv cache rm [33, end)
+slot update_slots: id  0 | task 11 | prompt processing progress, n_past = 75, n_tokens = 42, progress = 0.560000
+slot update_slots: id  0 | task 11 | prompt done, n_past = 75, n_tokens = 42
+slot      release: id  0 | task 11 | stop processing: n_past = 96, truncated = 0
+slot print_timing: id  0 | task 11 | 
+prompt eval time =    1222.91 ms /    42 tokens (   29.12 ms per token,    34.34 tokens per second)
+       eval time =    1452.39 ms /    22 tokens (   66.02 ms per token,    15.15 tokens per second)
+      total time =    2675.31 ms /    64 tokens
+srv  update_slots: all slots are idle
